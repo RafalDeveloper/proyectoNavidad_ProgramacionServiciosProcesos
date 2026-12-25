@@ -1,0 +1,6 @@
+.DS_Store
+.idea/
+out/
+*.jar
+*.class
+logs/*.log
