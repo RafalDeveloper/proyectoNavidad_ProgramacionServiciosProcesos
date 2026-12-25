@@ -112,6 +112,15 @@ fun cerrar(maestre: Maestre): String {
 
 // Modo comandar: reparte las órdenes del fichero entre los maestres
 fun modoComandar(fichero: String, numMaestres: Int) {
+    if (numMaestres < 1) {
+        System.err.println("El número de maestres tiene que ser 1 o más")
+        exitProcess(1)
+    }
+    if (!File(fichero).exists()) {
+        System.err.println("No existe el fichero $fichero")
+        exitProcess(1)
+    }
+
     val ordenes = File(fichero).readLines().map { it.trim() }.filter { it.isNotEmpty() }
     val maestres = MutableList(numMaestres) { lanzarMaestre(it + 1) }
     println("Lanzados $numMaestres maestres")
